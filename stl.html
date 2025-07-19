@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>Three.js 分子メッシュ作成とSTLエクスポート</title>
+  <style>
+    body { margin: 0; }
+    canvas { display: block; }
+    #container { width: 800px; height: 600px; margin: auto; border: 1px solid #ccc; }
+    #ui {
+      text-align: center;
+      margin: 10px auto;
+      width: 800px;
+    }
+  </style>
+</head>
+<body>
+  <div id="container"></div>
+  <div id="ui">
+    <button id="exportBtn">STLダウンロード</button>
+  </div>
+
+  <!-- Three.js本体 -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.154.0/build/three.min.js"></script>
+  <!-- STLExporter -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.154.0/examples/jsm/exporters/STLExporter.js"></script>
+
+  <script>
+    // 簡単な分子モデルデータ例（原子座標、原子色、半径、結合）
+    // 実際はmolファイル解析してこの形式にしてください
+    const moleculeData = {
+      atoms: [
+        { x: 0, y: 0, z: 0, radius: 0.3, color: 0xff0000 },   // 原子1 (赤)
+        { x: 1.5, y: 0, z: 0, radius: 0.3, color: 0x0000ff }, // 原子2 (青)
+        { x: 0, y: 1.5, z: 0, radius: 0.3, color: 0x00ff00 }  // 原子3 (緑)
+      ],
+      bonds: [
+        { start: 0, end: 1 },
+        { start: 0, end: 2 }
+      ]
+    };
+
+    // Three.js基本セットアップ
+    const container = document.getElementById('container');
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 100);
+    camera.position.set(3, 3, 5);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(container.clientWidth, container.clientHeight);
+    container.appendChild(renderer.domElement);
+
+    // ライト
+    const ambientLight = new THREE.AmbientLight(0x999999);
+    scene.add(ambientLight);
+    const directionalLight = new THREE.DirectionalLight(0xffffff, 0.7);
+    directionalLight.position.set(5, 10, 7);
+    scene.add(directionalLight);
+
+    // 原子用メッシュ作成関数
+    function createAtom(atom) {
+      const geometry = new THREE.SphereGeometry(atom.radius, 32, 32);
+      const material = new THREE.MeshStandardMaterial({ color: atom.color });
+      const sphere = new THREE.Mesh(geometry, material);
+      sphere.position.set(atom.x, atom.y, atom.z);
+      return sphere;
+    }
+
+    // 結合用円柱メッシュ作成関数
+    function createBond(atom1, atom2) {
+      // 2点間のベクトル
+      const start = new THREE.Vector3(atom1.x, atom1.y, atom1.z);
+      const end = new THREE.Vector3(atom2.x, atom2.y, atom2.z);
+      const diff = new THREE.Vector3().subVectors(end, start);
+      const length = diff.length();
+
+      // 円柱ジオメトリ（radius, height, segmented）
+      const radius = 0.1;
+      const geometry = new THREE.CylinderGeometry(radius, radius, length, 16);
+      const material = new THREE.MeshStandardMaterial({ color: 0xaaaaaa });
+      const cylinder = new THREE.Mesh(geometry, material);
+
+      // 円柱の中心を2点の中点にセット
+      const midPoint = new THREE.Vector3().addVectors(start, end).multiplyScalar(0.5);
+      cylinder.position.copy(midPoint);
+
+      // 円柱の向きを2点間ベクトルに合わせる
+      cylinder.lookAt(end);
+      cylinder.rotateX(Math.PI / 2);
+
+      return cylinder;
+    }
+
+    // 分子メッシュグループ作成
+    function createMoleculeMesh(data) {
+      const group = new THREE.Group();
+
+      // 原子追加
+      data.atoms.forEach(atom => {
+        group.add(createAtom(atom));
+      });
+
+      // 結合追加
+      data.bonds.forEach(bond => {
+        const atom1 = data.atoms[bond.start];
+        const atom2 = data.atoms[bond.end];
+        group.add(createBond(atom1, atom2));
+      });
+
+      return group;
+    }
+
+    // シーンに分子追加
+    const molecule = createMoleculeMesh(moleculeData);
+    scene.add(molecule);
+
+    // カメラコントロール（簡易）
+    function animate() {
+      requestAnimationFrame(animate);
+      molecule.rotation.y += 0.01;
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    // STLエクスポート処理
+    document.getElementById('exportBtn').addEventListener('click', () => {
+      const exporter = new THREE.STLExporter();
+      const stlString = exporter.parse(molecule);
+
+      const blob = new Blob([stlString], { type: 'application/sla' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = 'molecule.stl';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    });
+  </script>
+</body>
+</html>
