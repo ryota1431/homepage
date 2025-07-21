@@ -13,42 +13,44 @@
 <body>
     <header>
 		<h1>
-			<img src="images/image.png" width="96" height="96" alt="アイコン　田澤良汰">
+			<img src="images/image.png" width="96" height="96" alt="田澤良汰のアイコン">
 		</h1>
         <h2>田澤良汰のホームページ</h2>
-		<!--
 		<p>数学とかマイコンとか趣味の記録</p>
-		-->
     </header>
 	<nav class="navbar">
 		<ul>
-			<li><a href="index.html">home</a></li>
+			<li><a href="index.html" class="active">home</a></li>
 			<li><a href="article/about.html">about</a></li>
 			<li><a href="article/project.html">project</a></li>
 			<li><a href="article/link.html">link</a></li>
 		</ul>
 	</nav>
     <main>
-        <h2>作ったうぇぶあぷり一覧</h2>
-        <p>HTML/CSS/Javascriptを用いて作成しています。DjangoとかFlask難しくて使えない( ；∀；)</p>
-		<ul>
-			<li><a href="article/CIExy_app.html">CIExy色度図プロット</a></li>
-			<li><a href="article/3Dmol.html">3Dmol</a></li>
-		</ul>
+        <div class="card">
+            <h2>作ったうぇぶあぷり一覧</h2>
+            <p>HTML/CSS/Javascriptを用いて作成しています。DjangoとかFlask難しくて使えない( ；∀；)</p>
+            <ul>
+                <li><a href="article/CIExy_app.html">CIExy色度図プロット</a></li>
+                <li><a href="article/3Dmol.html">3Dmol</a></li>
+            </ul>
+        </div>
 
-		<h2>記事一覧</h2>
-		<p>HTML/CSS/JavaScript,mathjaxを用いて作成しています。</p>
-		<ul>
-			<li><a href="article/math_template.html">数式テンプレート</a></li>
-		</ul>
+        <div class="card">
+            <h2>記事一覧</h2>
+            <p>HTML/CSS/JavaScript,mathjaxを用いて作成しています。</p>
+            <ul>
+                <li><a href="article/math_template.html">数式テンプレート</a></li>
+            </ul>
+        </div>
 
-		
-
-        <h3>リンク</h3>
-        <ul>
-            <li><a href="https://pome-oms.yz.yamagata-u.ac.jp/orgmater/" target="_blank">山形大学大学院有機材料システム研究科</a></li>
-            <li><a href="https://sites.google.com/yz.yamagata-u.ac.jp/yamakado-lab-yu/home" target="_blank">山門研究室</a></li>
-        </ul>
+        <div class="card">
+            <h2>リンク</h2>
+            <ul>
+                <li><a href="https://pome-oms.yz.yamagata-u.ac.jp/orgmater/" target="_blank">山形大学大学院有機材料システム研究科</a></li>
+                <li><a href="https://sites.google.com/yz.yamagata-u.ac.jp/yamakado-lab-yu/home" target="_blank">山門研究室</a></li>
+            </ul>
+        </div>
     </main>
     <footer>
         &copy; 2025 田澤良汰
