@@ -1,0 +1,112 @@
+/* Header, navigation, type, cards and footer inherit the homepage stylesheet. */
+:root { --blue:#1a73e8; --ink:#2c3e50; --line:#dadce0; --muted:#555; }
+[hidden] { display:none!important }
+#reader, #reactions { scroll-margin-top:78px }
+button, input, select { font:inherit; color:inherit; box-sizing:border-box }
+button, input[type=range], select { cursor:pointer; touch-action:manipulation }
+button { padding:0; background:none; border:0; }
+button, .tools a { display:inline-flex; align-items:center; justify-content:center; gap:7px; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline:2px solid var(--blue); outline-offset:3px }
+svg { width:1.22em; height:1.22em; stroke:currentColor; fill:none; stroke-width:1.85; stroke-linejoin:round; stroke-linecap:round; flex:none }
+.symbols { position:absolute; width:0; height:0; overflow:hidden }
+.heading { position:relative }
+#title { padding-right:5.6rem; margin-bottom:12px }
+#browse { position:absolute; right:0; top:0; line-height:43px; font-size:.94rem }
+#equation { color:#555; margin:0; font-size:1.125rem; letter-spacing:.018em }
+#player { position:relative; background:#fff; color:var(--ink) }
+#film { position:relative; width:100%; aspect-ratio:1440 / 780; cursor:pointer }
+#film img, #film video { display:block; position:absolute; inset:0; width:100%; height:100%; object-fit:contain }
+#seek { --played:0%; appearance:none; -webkit-appearance:none; width:100%; height:28px; display:block; margin:0; background:transparent; touch-action:pan-y }
+#seek::-webkit-slider-runnable-track { height:5px; border-radius:5px; background:linear-gradient(to right, var(--blue) var(--played),#e2e6ea var(--played)) }
+#seek::-moz-range-track { height:5px; border-radius:5px; background:linear-gradient(to right, var(--blue) var(--played),#e2e6ea var(--played)) }
+#seek::-webkit-slider-thumb { appearance:none; -webkit-appearance:none; width:15px; height:15px; border:0; border-radius:50%; margin-top:-5px; background:var(--blue) }
+#seek::-moz-range-thumb { width:15px; height:15px; border:0; border-radius:50%; background:var(--blue) }
+.buttons { display:flex; align-items:center; gap:10px; margin-top:6px; font-size:18px; font-variant-numeric:tabular-nums }
+.buttons button { width:42px; height:42px; border-radius:6px }
+#prev svg { transform:rotate(180deg) }
+#play { color:white; background:var(--blue); border-radius:50%; width:44px; height:44px }
+#play svg { width:24px; height:24px }
+#loop[aria-pressed=true], .blue { color:var(--blue) }
+#loop[aria-pressed=true] { background:#f0f4f8 }
+#time { margin-left:8px; font-size:15px; white-space:pre; color:#555 }
+.speed { position:relative; margin-left:auto }
+.speed select { background:white; appearance:none; -webkit-appearance:none; border:1px solid #ccc; border-radius:6px; padding:6px 24px 6px 8px; text-align:center; font-size:15px; font-weight:600; line-height:1.6; width:86px }
+.speed svg { position:absolute; pointer-events:none; right:8px; top:50%; transform:translateY(-50%); width:15px; color:#555 }
+.tip.math-box { padding:12px 15px; margin:20px 0 }
+.tip.math-box p { font-weight:400; margin:0 }
+.tools { display:flex; align-items:center; gap:12px }
+.tools button, .tools a { font-weight:600; font-size:15px; padding:7px 14px; border:1px solid #dadce0; color:#3c4043; background-color:#f1f3f4; border-radius:6px; text-decoration:none; }
+.tools #save { background-color:var(--blue); border-color:var(--blue); color:#fff; margin-left:auto }
+.search { display:flex; align-items:center; gap:10px; padding:0 12px; border:1px solid #ccc; border-radius:6px; color:#666; margin:0 0 16px }
+.search:focus-within { border-color:var(--blue); box-shadow:0 0 0 3px rgba(26,115,232,.2) }
+#query { display:block; width:100%; min-width:0; border:none; padding:8px 0; color:#333; outline:none; background:transparent; font-size:16px; }
+.entry { display:grid; grid-template-columns:1fr 9rem 3.5rem; gap:10px; align-items:center; border-bottom:1px solid #e9ecef; padding:13px 15px; }
+.entry[aria-current=true] { border-radius:6px; background:#f0f4f8; box-shadow:inset 4px 0 var(--blue); color:var(--ink) }
+.category, .duration { color:#555; font-size:14px; font-weight:400 }
+.duration { text-align:right; font-variant-numeric:tabular-nums }
+#clear { color:var(--blue); margin-left:10px }
+dialog { padding:24px 30px; color:#333; border:0; background:#fff; box-shadow:0 5px 15px rgba(0,0,0,.1); border-radius:12px; width:min(34rem,88vw); max-height:85dvh; box-sizing:border-box }
+dialog::backdrop { background:rgba(44,62,80,.48) }
+.dialogtop { display:flex; align-items:center; justify-content:space-between; padding-bottom:10px; border-bottom:2px solid var(--blue) }
+.dialogtop h2 { margin:0; color:var(--ink) }
+#close { width:36px; height:36px; font-size:20px }
+dt { font-weight:bold; margin-top:15px }
+dd { margin:0 }
+.red { color:#cf3026 }
+#toast { position:fixed; bottom:2rem; left:50%; transform:translateX(-50%); border-radius:6px; background:var(--ink); color:white; width:max-content; max-width:80%; padding:10px 16px; z-index:2000; font-size:14px }
+#player.expanded { position:fixed; inset:0; z-index:1500; padding:1rem 3vw max(1rem,env(safe-area-inset-bottom)); display:flex; flex-direction:column; justify-content:center }
+#player.expanded #film { flex:1; min-height:0; aspect-ratio:auto }
+body:has(.expanded) { overflow:hidden }
+@media(hover:hover) {
+    .buttons button:hover, #close:hover { color:var(--blue); background:#f0f4f8 }
+    .tools button:hover { background:#e8eaed }
+    .tools #save:hover, #play:hover { background:#1557b0; color:white }
+    .entry:hover { text-decoration:none; background:#f6f9fc }
+    .entry:hover .name { text-decoration:underline }
+}
+@media (max-width:600px) {
+    /* Keep the same four links on one line so the film and controls fit together. */
+    .navbar ul { flex-direction:row; justify-content:space-evenly }
+    .navbar ul li a { padding:13px 10px }
+    main { padding:0 4px }
+    #reader, #reactions { scroll-margin-top:65px }
+    h2 { font-size:20px }
+    #title { font-size:clamp(16px,4.8vw,21px); padding-right:4.75rem }
+    #browse { font-size:14px; line-height:2.45 }
+    #equation { font-size:clamp(12px,3.47vw,17px); letter-spacing:0 }
+    #film { margin:12px 0 4px }
+    .buttons { gap:0; justify-content:space-between; font-size:17px; margin-top:2px }
+    .buttons button { width:36px; height:40px }
+    #play { width:38px; height:38px }
+    #time { font-size:12px; margin:0 2px; white-space:nowrap }
+    .speed { margin:0 }
+    .speed select { font-size:14px; width:66px; padding:6px 14px 6px 3px }
+    .speed svg { right:3px; width:13px }
+    .tip.math-box { font-size:14px; margin:16px 0 }
+    .tools { gap:6px; justify-content:space-between }
+    .tools button, .tools a { font-size:clamp(12px,3.4vw,15px); padding:7px 2vw; gap:5px; min-height:39px; box-sizing:border-box }
+    .tools #save { margin:0 }
+    .entry { grid-template-columns:1fr auto; row-gap:1px; padding:10px 12px }
+    .entry .name { grid-area:1/1; font-size:15px }
+    .category { grid-area:2/1; font-size:13px }
+    .duration { grid-area:1/2/3 }
+    dialog { padding:18px 22px }
+}
+@media(max-width:440px) {
+    #controls { position:relative }
+    #seek { width:calc(100% - 86px) }
+    #time { position:absolute; top:0; right:0; line-height:28px; margin:0 }
+    .buttons button { width:40px; height:42px }
+    #play { width:40px; height:40px }
+    .buttons { margin-top:4px }
+}
+@media(min-width:601px) and (max-height:940px) {
+    #player:not(.expanded) #film { max-height:clamp(265px,calc(100svh - 540px),400px) }
+}
+@media(max-width:374px) {
+    #title { padding-right:4rem }
+    #browse { font-size:12px }
+    #equation { word-spacing:-.18em; letter-spacing:-.015em }
+    .tools button, .tools a { padding:7px 6px }
+    #guide svg { display:none }
+}
