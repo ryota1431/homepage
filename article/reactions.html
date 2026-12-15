@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>有機反応機構集</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="有機反応の巻矢印を、場面ごとに止めてたどれます。SN1・SN2、酸と塩基、共鳴、脱離能の比較を収録。">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="reactions/player.css">
+    <script defer src="reactions/player.js"></script>
+</head>
+<body>
+    <header>
+        <h1>有機反応機構集</h1>
+    </header>
+    <nav class="navbar">
+        <ul>
+            <li><a href="../index.html">home</a></li>
+            <li><a href="about.html">about</a></li>
+            <li><a href="project.html">project</a></li>
+            <li><a href="link.html">link</a></li>
+        </ul>
+    </nav>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 1.5 5v15q5-2 10.5 1 5-3 10.5-1V5Q17 3 12 6v15"/></symbol>
+  <symbol id="link" viewBox="0 0 24 24"><path d="M10 13.4a4.7 4.7 0 0 0 7 .3l3.7-3.7A4.8 4.8 0 1 0 14 3.2l-2.1 2.1M14 10.6a4.7 4.7 0 0 0-7-.3L3.3 14A4.8 4.8 0 1 0 10 20.8l2.1-2.1"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 1.5v14M6 10l6 6 6-6M2 16v3.5Q2 22 4.5 22h15q2.5 0 2.5-2.5V16"/></symbol>
+  <symbol id="search-icon" viewBox="0 0 24 24"><circle cx="10" cy="10" r="8.5"/><path d="m16.3 16.3 6.1 6.1"/></symbol>
+  <symbol id="step" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M3 3.8 17 12 3 20.2zM17.6 3.8h3v16.4h-3z"/></symbol>
+  <symbol id="play-icon" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5.7 2.3Q5 2 5 3v18q0 1 .7.7L22 12z"/></symbol>
+  <symbol id="pause-icon" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M4 3h5.5v18H4zm10.5 0H20v18h-5.5z"/></symbol>
+  <symbol id="repeat" viewBox="0 0 24 24"><path d="m16 1 4 4-4 4M2 13v-1a7 7 0 0 1 7-7h11M8 23l-4-4 4-4M22 11v1a7 7 0 0 1-7 7H4"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M2 9V2h7M15 2h7v7M22 15v7h-7M9 22H2v-7"/></symbol>
+  <symbol id="shrink" viewBox="0 0 24 24"><path d="M9 2v7H2M22 9h-7V2M15 22v-7h7M2 15h7v7"/></symbol>
+  <symbol id="chev" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+</svg>
+    <main>
+        <article id="reader" class="card" aria-labelledby="title">
+            <div class="heading"><h2 id="title">チオラートの求核置換</h2><a href="#reactions" id="browse">反応一覧 ↓</a></div>
+            <p id="equation"></p>
+  <section id="player" aria-label="反応のアニメーション">
+   <div id="film">
+     <video id="video" preload="metadata" playsinline muted disablepictureinpicture aria-describedby="hint"></video>
+     <img id="fallback" hidden alt="">
+   </div>
+   <div id="controls">
+   <input id="seek" type="range" value="0" step="0.01" min="0" max="19" aria-label="再生位置">
+   <div class="buttons">
+    <button id="prev" title="前の場面（←）" aria-label="前の場面"><svg><use href="#step"/></svg></button>
+    <button id="play" title="最初から再生" aria-label="最初から再生"><svg><use href="#play-icon"/></svg></button>
+    <button id="next" title="次の場面（→）" aria-label="次の場面"><svg><use href="#step"/></svg></button>
+    <span id="time"></span>
+    <div class="speed"><select aria-label="再生速度" id="speed"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select><svg><use href="#chev"/></svg></div>
+    <button id="loop" aria-label="リピート再生" title="リピート再生" aria-pressed="false"><svg><use href="#repeat"/></svg></button>
+    <button id="full" aria-label="全画面表示" title="全画面表示"><svg><use href="#expand"/></svg></button>
+   </div>
+   </div>
+  </section>
+            <div class="math-box tip"><p id="hint"></p></div>
+            <div class="tools">
+                <button type="button" id="guide"><svg aria-hidden="true"><use href="#book"/></svg>図の読み方</button>
+                <button type="button" id="share"><svg aria-hidden="true"><use href="#link"/></svg>共有</button>
+                <a id="save" href="reactions/media/thiolate.gif" download="thiolate.gif"><svg aria-hidden="true"><use href="#down"/></svg>GIFを保存</a>
+            </div>
+        </article>
+        <section class="card" id="reactions" aria-labelledby="listtitle">
+            <h2 id="listtitle">反応一覧</h2>
+            <label class="search"><svg aria-hidden="true"><use href="#search-icon"/></svg>
+                <input type="search" placeholder="反応名やキーワードで検索" id="query" aria-label="反応を検索" autocomplete="off">
+            </label>
+            <div id="list"></div>
+            <p id="empty" hidden>一致する反応がありません。<button id="clear">検索をクリア</button></p>
+        </section>
+    </main>
+    <footer>
+        <a href="../index.html">← 戻る</a>
+        <br>
+        &copy; 2026 田澤良汰
+    </footer>
+<dialog id="help" aria-labelledby="how">
+ <div class="dialogtop"><h2 id="how">図の読み方</h2><button aria-label="閉じる" id="close"><svg><use href="#x"/></svg></button></div>
+ <dl>
+  <dt class="blue">青の巻矢印</dt><dd>孤立電子対から、新しい結合ができる場所へたどります。</dd>
+  <dt class="red">赤の巻矢印</dt><dd>結合を作っていた電子対の移動先を示します。</dd>
+  <dt>δ⁺ と δ⁻</dt><dd>結合の分極による部分電荷です。単独の ＋ と − は形式電荷を示します。</dd>
+  <dt>太いくさびと破線のくさび</dt><dd>太いくさびは手前、破線のくさびは奥に伸びる結合です。色付きの点線は、できかけ・切れかけの結合を表します。</dd>
+  <dt>再生と場面送り</dt><dd>最初の再生で冒頭に戻ります。前後のボタンで矢印や中間体の場面に移動できます。SN2の矢印は、追いやすいように順番に描いています。結合の形成と切断は一段階で進みます。</dd>
+ </dl>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<noscript>反応を選択・再生するにはJavaScriptを有効にしてください。</noscript>
+</body>
+</html>
